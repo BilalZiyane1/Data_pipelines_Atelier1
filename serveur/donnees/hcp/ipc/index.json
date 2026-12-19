@@ -1,0 +1,27 @@
+{
+  "publisher": "HCP",
+  "dataset": "ipc",
+  "publications": [
+    {
+      "title": "L'Indice des prix à la consommation (IPC). (Base 100 : 2017). Année 2026 - Mois 01",
+      "period": "2026-01",
+      "published": "2026-04-20",
+      "file": "IPC_2026-01.xlsx",
+      "path": "/ipc/files/IPC_2026-01.xlsx"
+    },
+    {
+      "title": "L'Indice des prix à la consommation (IPC). (Base 100 : 2017). Année 2026 - Mois 02",
+      "period": "2026-02",
+      "published": "2026-06-22",
+      "file": "IPC_2026-02.xlsx",
+      "path": "/ipc/files/IPC_2026-02.xlsx"
+    },
+    {
+      "title": "L'Indice des prix à la consommation (IPC). (Base 100 : 2017). Année 2026 - Mois 03",
+      "period": "2026-03",
+      "published": "2026-07-07",
+      "file": "IPC_2026-03.xlsx",
+      "path": "/ipc/files/IPC_2026-03.xlsx"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Fiche de la source : Bank Al-Maghrib, cours de change et courbe des taux
+
+[about]
+publisher = "Bank Al-Maghrib (BAM)"
+dataset = "Cours de change (cours virement) et courbe des taux des bons du Trésor"
+url = "https://apihelpdesk.centralbankofmorocco.ma"
+publication = "Chaque jour ouvré ; pas de cotation les jours fériés (réponse 204)"
+format = "JSON, API REST, clé dans l'en-tête Ocp-Apim-Subscription-Key"
+license = "Inscription au portail API de BAM ; citer Bank Al-Maghrib"

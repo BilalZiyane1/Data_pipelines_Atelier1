@@ -1,0 +1,38 @@
+{
+  "publisher": "HCP",
+  "dataset": "note_ipc",
+  "publications": [
+    {
+      "title": "L'Indice des prix à la consommation (IPC) du mois de Septembre 2026 (version française)",
+      "period": "2026-09",
+      "published": "2026-10-22",
+      "language": "fr",
+      "file": "IPC_2026-09_Fr.pdf",
+      "path": "/notes/files/IPC_2026-09_Fr.pdf"
+    },
+    {
+      "title": "L'Indice des prix à la consommation (IPC) du mois de Septembre 2026 (version arabe)",
+      "period": "2026-09",
+      "published": "2026-10-22",
+      "language": "ar",
+      "file": "IPC_2026-09_Ar.pdf",
+      "path": "/notes/files/IPC_2026-09_Ar.pdf"
+    },
+    {
+      "title": "L'Indice des prix à la consommation (IPC) du mois de Octobre 2026 (version française)",
+      "period": "2026-10",
+      "published": "2026-11-20",
+      "language": "fr",
+      "file": "IPC_2026-10_Fr.pdf",
+      "path": "/notes/files/IPC_2026-10_Fr.pdf"
+    },
+    {
+      "title": "L'Indice des prix à la consommation (IPC) du mois de Octobre 2026 (version arabe)",
+      "period": "2026-10",
+      "published": "2026-11-20",
+      "language": "ar",
+      "file": "IPC_2026-10_Ar.pdf",
+      "path": "/notes/files/IPC_2026-10_Ar.pdf"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Fiche de la source : Banque mondiale, indicateurs de comparaison internationale
+
+[about]
+publisher = "Banque mondiale"
+dataset = "World Development Indicators : croissance, inflation, chômage, compte courant, exportations"
+url = "https://data.worldbank.org"
+publication = "Plusieurs fois par an ; date dans le champ lastupdated"
+format = "JSON, API REST ouverte, sans clé, paginée"
+license = "CC BY 4.0, citer la Banque mondiale"

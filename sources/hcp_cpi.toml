@@ -1,0 +1,9 @@
+# Fiche de la source : HCP, indice des prix à la consommation (Excel)
+
+[about]
+publisher = "Haut-Commissariat au Plan (HCP)"
+dataset = "Indice des prix à la consommation, base 100 en 2017, 148 divisions, groupes et classes"
+url = "https://www.hcp.ma"
+publication = "Mensuelle, décalage irrégulier de 2 à 4 mois ; chaque fichier reprend le mois précédent"
+format = "Tableur bilingue français et arabe, un fichier par mois"
+license = "Données publiques du HCP, réutilisation libre en citant la source"

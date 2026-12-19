@@ -1,0 +1,9 @@
+# Fiche de la source : HCP, note mensuelle sur les prix (PDF)
+
+[about]
+publisher = "Haut-Commissariat au Plan (HCP)"
+dataset = "Note d'information mensuelle sur l'indice des prix à la consommation"
+url = "https://www.hcp.ma"
+publication = "Mensuelle, vers le 20 du mois suivant"
+format = "PDF, une version française et une version arabe"
+license = "Données publiques du HCP, réutilisation libre en citant la source"
