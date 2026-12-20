@@ -1,4 +1,20 @@
+# Secrets (the API key must never be committed)
 .env
+
+# Virtual environment
 .venv/
+
+# Everything the pipeline generates: raw zone, quarantine, state,
+# logs, alerts, and the DuckDB warehouse (var/warehouse.duckdb)
 var/
+
+# Python caches
 __pycache__/
+*.pyc
+.pytest_cache/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
