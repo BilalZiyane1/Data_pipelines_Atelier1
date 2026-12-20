@@ -2,7 +2,7 @@
 import os
 import time
 from pathlib import Path
-
+from pipeline.retry import call_with_retry
 import requests
 
 
@@ -36,8 +36,6 @@ class HttpClient:
             time.sleep(wait)
         self.last_call = time.monotonic()
         return requests.get(self.base_url + path, params=params, headers=self.headers, timeout=self.timeout)
-
+    
     def get(self, path, params=None):
-        response = self.send(path, params)
-        response.raise_for_status()
-        return response
+        return call_with_retry(lambda: self.send(path, params))
