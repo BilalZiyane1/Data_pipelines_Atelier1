@@ -23,6 +23,20 @@ def check_batch(df, card):
     duplicates = int(df.duplicated(["_file_name", "series_id", "period"]).sum())
     if duplicates:
         problems.append(f"{duplicates} doublons dans un même fichier")
+    
+    pattern = card["controls"].get("series_pattern")
+    if pattern:
+        bad_ids = df.loc[~df["series_id"].astype(str).str.match(pattern), "series_id"].unique()
+        if len(bad_ids):
+            problems.append(f"{len(bad_ids)} series_id hors format attendu : {list(bad_ids[:3])}")
+    if pd.api.types.is_numeric_dtype(df["value"]):
+        min_value = card["controls"].get("min_value")
+        max_value = card["controls"].get("max_value")
+        if min_value is not None and (df["value"] < min_value).any():
+            problems.append(f"{int((df['value'] < min_value).sum())} valeur(s) sous le minimum plausible ({min_value})")
+        if max_value is not None and (df["value"] > max_value).any():
+            problems.append(f"{int((df['value'] > max_value).sum())} valeur(s) au-dessus du maximum plausible ({max_value})")
+            
     return problems
 
 def quarantine(folder, source, batch_id, problems):

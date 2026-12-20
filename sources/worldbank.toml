@@ -36,6 +36,7 @@ unit = "%"
 [controls]
 min_rows = 200
 max_rows = 5000
+series_pattern = '^WB_[A-Z0-9]+([.][A-Z0-9]+)+_[A-Z]{3}$' #step7 Data quality and schema validation
 
 [schedule]
 frequency = "monthly"

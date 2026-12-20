@@ -46,6 +46,9 @@ unit = "%"
 [controls]
 min_rows = 1
 max_rows = 20000
+series_pattern = '^(FX_[A-Z]{3}_MAD|BDT_[0-9]{4}-[0-9]{2}-[0-9]{2})$' #step7 Data quality and schema validation
+min_value = 0
+max_value = 30
 
 [schedule]
 frequency = "business_daily"
