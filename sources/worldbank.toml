@@ -42,3 +42,4 @@ series_pattern = '^WB_[A-Z0-9]+([.][A-Z0-9]+)+_[A-Z]{3}$' #step7 Data quality an
 frequency = "monthly"
 day = 1
 alert_if_empty = true
+max_silence_days = 400 #silence detection

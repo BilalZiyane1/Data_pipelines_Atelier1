@@ -25,3 +25,23 @@ def check_alerts(result, alert_if_empty):
         _append("alerts.jsonl", {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                  "batch": result["batch"], "message": message})
     return alerts
+
+def check_freshness(con, card, run_date, batch="-"):
+    """Principe 8 : alerte si la source n'a rien livré de nouveau depuis trop longtemps."""
+    limit = card.get("schedule", {}).get("max_silence_days")
+    if limit is None:
+        return []
+    last_load, first_run = con.execute(
+        "SELECT max(run_date) FILTER (WHERE rows_loaded > 0), min(run_date) "
+        "FROM ingestion_batches WHERE source = ?", [card["name"]]).fetchone()
+    reference = last_load or first_run          # jamais rien chargé : on compte depuis le premier lancement
+    if reference is None:
+        return []
+    silence = (run_date - reference).days
+    if silence <= limit:
+        return []
+    message = (f"{card['name']} : aucune donnée nouvelle depuis le {reference} "
+               f"({silence} jours, seuil {limit})")
+    _append("alerts.jsonl", {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                             "batch": batch, "message": message})
+    return [message]

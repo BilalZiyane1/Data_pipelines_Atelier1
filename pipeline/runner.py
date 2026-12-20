@@ -17,6 +17,10 @@ from datetime import datetime, timezone
 import time
 from pipeline.monitoring import check_alerts, log_event
 
+from pipeline.monitoring import check_alerts, check_freshness, log_event
+
+
+
 def extract(card, start, end, skip):
     """1. EXTRAIRE : le connecteur désigné par la fiche rapporte des octets."""
     client = HttpClient(card)
@@ -79,11 +83,14 @@ def run_source(name, run_date, full=False):
         result["status"] = "chargé"
     except Exception as exc:          # une source en échec ne doit pas arrêter les autres
         result.update(status="échec", message=f"{type(exc).__name__}: {exc}")
-    finally:                                                               # registre des lots
+    finally:                                   # registre des lots
+        stale = []
         if result["batch"] != "-":
             con = store.connect()
             store.register_batch(con, result)
+            if card:                           # principe 8 : fraîcheur, après l'enregistrement du lot
+                stale = check_freshness(con, card, run_date, result["batch"])
             con.close()
         log_event("batch_finished", **result, duration_s=round(time.monotonic() - started, 2))
-        result["alerts"] = check_alerts(result, card["schedule"].get("alert_if_empty", True) if card else True)
+        result["alerts"] = check_alerts(result, card["schedule"].get("alert_if_empty", True) if card else True) + stale
     return result

@@ -28,8 +28,12 @@ unit = "indice base 100 en 2017"
 [controls]
 min_rows = 100
 max_rows = 2000
+series_pattern = '^CPI_([0-9]{2,4}|TOTAL)$'  #step7 Data quality and schema validation
+min_value = 30
+max_value = 530
 
 [schedule]
 frequency = "weekly"
 weekday = "monday"
 alert_if_empty = false
+max_silence_days = 100 #silence detection 
