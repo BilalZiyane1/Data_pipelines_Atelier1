@@ -6,6 +6,8 @@ from pipeline.runner import run_source
 
 from pipeline.config import list_sources, load_card
 from pipeline.scheduling import days_between, is_due
+from pipeline.lock import AlreadyRunning, source_lock
+from pipeline.monitoring import log_event
 
 
 def show(r):
@@ -17,6 +19,18 @@ def show(r):
         print(f"{'':<11}-> {r['message']}")
     for alert in r.get("alerts", []):
         print(f"{'':<11}ALERTE : {alert}")
+        
+        
+def run_locked(name, day, full):
+    """Principe 9 : refuse de lancer une source déjà en cours d'exécution."""
+    try:
+        with source_lock(name):
+            return run_source(name, day, full)
+    except AlreadyRunning as exc:
+        log_event("run_skipped_locked", source=name, date=day, reason=str(exc))
+        return {"source": name, "date": day, "batch": "-", "status": "verrouillé",
+                "files": 0, "message": str(exc), "alerts": []}
+        
         
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
@@ -38,4 +52,4 @@ if __name__ == "__main__":
             if args.dry_run:
                 print(f"{day}  {day:%a}  {name}")
             else:
-                show(run_source(name, day, args.full))
+                show(run_locked(name, day, args.full))
