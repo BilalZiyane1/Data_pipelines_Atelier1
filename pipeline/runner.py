@@ -12,6 +12,8 @@ from pipeline import store
 from pipeline.readers import read_file, should_read
 from pipeline.landing import batch_files, land_batch, make_batch_id
 
+from datetime import datetime, timezone
+
 def extract(card, start, end, skip):
     """1. EXTRAIRE : le connecteur désigné par la fiche rapporte des octets."""
     client = HttpClient(card)
@@ -30,6 +32,15 @@ def read_batch(card, folder, batch_id):
             df["_source"], df["_batch_id"], df["_file_name"] = card["name"], batch_id, path.name
             frames.append(df)
     return (pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()), problems
+
+
+def add_metadata(batch, run_date, files):
+    """Étape 9 : date d'ingestion, heure de chargement, empreinte du fichier d'origine."""
+    sha = {f.name: f.sha256 for f in files}
+    batch["_ingest_date"] = pd.Timestamp(run_date)
+    batch["_loaded_at"] = pd.Timestamp(datetime.now(timezone.utc).replace(tzinfo=None))
+    batch["_file_sha256"] = batch["_file_name"].map(sha)
+    return batch
 
 
 def run_source(name, run_date, full=False):
@@ -56,11 +67,16 @@ def run_source(name, run_date, full=False):
             target = quarantine(folder, name, batch_id, problems)
             result.update(status="quarantaine", message=" ; ".join(problems) + f" (voir {target})")
             return result                         # 3. LIRE
-        
+        batch = add_metadata(batch, run_date, files)
         con = store.connect()                                              # 5. CHARGER
         result["rows_loaded"] = store.load_batch(con, batch, batch_id)
         con.close()
         result["status"] = "chargé"
     except Exception as exc:          # une source en échec ne doit pas arrêter les autres
         result.update(status="échec", message=f"{type(exc).__name__}: {exc}")
+    finally:                                                               # registre des lots
+        if result["batch"] != "-":
+            con = store.connect()
+            store.register_batch(con, result)
+            con.close()
     return result

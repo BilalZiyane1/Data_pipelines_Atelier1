@@ -48,3 +48,9 @@ def load_batch(con, df, batch_id):
         con.execute("ROLLBACK")
         raise
     return count(con) - before + removed
+
+def register_batch(con, r):
+    """Étape 9 : une ligne par lot, même en échec ; un lot rejoué remplace sa ligne."""
+    con.execute("INSERT OR REPLACE INTO ingestion_batches VALUES (?, ?, ?, ?, ?, ?, ?, current_timestamp, ?)",
+                [r["batch"], r["source"], r["date"], r["status"], r["files"], r.get("rows_read", 0),
+                 r.get("rows_loaded", 0), r.get("message", "")])
