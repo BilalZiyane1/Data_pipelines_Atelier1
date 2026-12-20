@@ -42,3 +42,7 @@ series = "BDT_{dateEcheance:.10}"
 period = "dateCourbe"
 value = "tauxMoyenPondere"
 unit = "%"
+
+[controls]
+min_rows = 1
+max_rows = 20000

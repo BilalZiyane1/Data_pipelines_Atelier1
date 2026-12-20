@@ -33,3 +33,7 @@ month_offsets = [-12, 0]
 start = "EVOLUTION PAR VILLE"
 prefix = "NOTE_CITY_"
 month_offsets = [-1, 0]
+
+[controls]
+min_rows = 50
+max_rows = 1000

@@ -32,3 +32,7 @@ series = "WB_{indicator[id]}_{countryiso3code}"
 period = "date"
 value = "value"
 unit = "%"
+
+[controls]
+min_rows = 200
+max_rows = 5000
