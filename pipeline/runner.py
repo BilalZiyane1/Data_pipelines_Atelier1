@@ -10,7 +10,7 @@ import pandas as pd
 
 from pipeline import store
 from pipeline.readers import read_file, should_read
-from pipeline.landing import batch_files, land_batch, make_batch_id
+from pipeline.landing import batch_files, land_batch, make_batch_id, verify_manifest
 
 from datetime import datetime, timezone
 
@@ -26,9 +26,13 @@ def extract(card, start, end, skip):
     client = HttpClient(card)
     connector = CONNECTORS[card["access"]["connector"]]
     return connector(client, card, start, end, skip)
+
 def read_batch(card, folder, batch_id):
-    """3. LIRE : chaque fichier du lot ; un fichier illisible devient un motif de refus."""
-    frames, problems = [], []
+    """3. LIRE : on vérifie d'abord l'intégrité du lot, puis on lit chaque fichier."""
+    problems = verify_manifest(folder)                    # principe 10
+    if problems:
+        return pd.DataFrame(), problems                   # lot altéré : rien n'est lu, quarantaine
+    frames = []
     for path in batch_files(folder):
         if should_read(card, path):
             try:
