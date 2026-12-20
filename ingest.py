@@ -4,6 +4,9 @@ from datetime import date
 
 from pipeline.runner import run_source
 
+from pipeline.config import list_sources, load_card
+from pipeline.scheduling import days_between, is_due
+
 
 def show(r):
     line = f"{r['source']:<10} {r['date']}  lot {r['batch']:<20} {r['status']:<12} {r['files']:>3} fichier(s)"
@@ -17,8 +20,22 @@ def show(r):
         
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--source", required=True)
-    parser.add_argument("--date", required=True, type=date.fromisoformat)
+    parser.add_argument("--source")
+    parser.add_argument("--date", type=date.fromisoformat)
+    parser.add_argument("--from", dest="start", type=date.fromisoformat)
+    parser.add_argument("--to", dest="end", type=date.fromisoformat)
     parser.add_argument("--full", action="store_true")
+    parser.add_argument("--dry-run", action="store_true", help="affiche le plan sans rien lancer")
     args = parser.parse_args()
-    show(run_source(args.source, args.date, args.full))
+    start, end = (args.date, args.date) if args.date else (args.start, args.end)
+    cards = {name: load_card(name) for name in list_sources()}
+    for day in days_between(start, end):
+        for name, card in cards.items():
+            if args.source and name != args.source:
+                continue
+            if not args.source and not is_due(card, day):    # calendrier de publication
+                continue
+            if args.dry_run:
+                print(f"{day}  {day:%a}  {name}")
+            else:
+                show(run_source(name, day, args.full))

@@ -28,3 +28,8 @@ unit = "indice base 100 en 2017"
 [controls]
 min_rows = 100
 max_rows = 2000
+
+[schedule]
+frequency = "weekly"
+weekday = "monday"
+alert_if_empty = false

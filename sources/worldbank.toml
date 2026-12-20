@@ -36,3 +36,8 @@ unit = "%"
 [controls]
 min_rows = 200
 max_rows = 5000
+
+[schedule]
+frequency = "monthly"
+day = 1
+alert_if_empty = true

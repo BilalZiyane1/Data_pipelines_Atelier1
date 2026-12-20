@@ -46,3 +46,8 @@ unit = "%"
 [controls]
 min_rows = 1
 max_rows = 20000
+
+[schedule]
+frequency = "business_daily"
+holidays = ["2026-11-06", "2026-11-18", "2026-12-25"]
+alert_if_empty = true
