@@ -28,10 +28,17 @@ def connect():
 
 def count(con):
     return con.execute("SELECT count(*) FROM observations").fetchall()[0][0]
-
 def insert_file(con):
-    con.execute("INSERT INTO observations BY NAME SELECT *, 1 AS version FROM incoming")
-    
+    """Étape 10 : une nouvelle version seulement si l'observation est nouvelle ou si sa valeur a changé."""
+    con.execute("""
+        INSERT INTO observations BY NAME
+        SELECT i.*, coalesce(l.version, 0) + 1 AS version
+        FROM incoming AS i
+        LEFT JOIN observations_latest AS l
+               ON l._source = i._source AND l.series_id = i.series_id AND l.period = i.period
+        WHERE l.series_id IS NULL OR l.value IS DISTINCT FROM i.value
+    """)
+        
 def load_batch(con, df, batch_id):
     """Idempotent : on supprime le lot puis on le réinsère, dans une seule transaction."""
     before = count(con)
