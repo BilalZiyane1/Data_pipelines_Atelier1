@@ -18,13 +18,17 @@ def save_state(source, state):
     tmp = STATE_DIR / f"{source}.tmp"
     tmp.write_text(json.dumps(state, indent=2), encoding="utf-8")
     os.replace(tmp, STATE_DIR / f"{source}.json")
-    
+
 def plan_window(card, state, run_date, full=False):
     """Période à extraire : tout depuis start_date, ou seulement ce qui suit le marqueur."""
+    known = state["windows"].get(run_date.isoformat())
+    if known:                                   # étape 5 : une date rejouée garde sa fenêtre
+        return date.fromisoformat(known[0]), date.fromisoformat(known[1])
     start = date.fromisoformat(card["extract"].get("start_date", run_date.isoformat()))
     if full or card["extract"]["mode"] == "full" or state["watermark"] is None:
         return start, run_date
     return date.fromisoformat(state["watermark"]) + timedelta(days=1), run_date
+
 
 def is_already_loaded(state, sha256, batch_id):
     """Un fichier déjà chargé par un AUTRE lot est reconnu à son empreinte."""
