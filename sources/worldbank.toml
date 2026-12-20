@@ -43,3 +43,6 @@ frequency = "monthly"
 day = 1
 alert_if_empty = true
 max_silence_days = 400 #silence detection
+
+[raw]
+retention_days = 1200

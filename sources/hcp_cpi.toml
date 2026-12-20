@@ -37,3 +37,6 @@ frequency = "weekly"
 weekday = "monday"
 alert_if_empty = false
 max_silence_days = 100 #silence detection 
+
+[raw]
+retention_days = 300

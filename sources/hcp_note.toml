@@ -47,3 +47,6 @@ first_day = 18
 last_day = 25
 alert_if_empty = false
 max_silence_days = 40 #silence detection
+
+[raw]
+retention_days = 120

@@ -55,3 +55,6 @@ frequency = "business_daily"
 holidays = ["2026-11-06", "2026-11-18", "2026-12-25"]
 alert_if_empty = true
 max_silence_days = 5 #silence detection 
+
+[raw]
+retention_days = 15

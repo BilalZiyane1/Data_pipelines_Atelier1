@@ -10,7 +10,7 @@ import pandas as pd
 
 from pipeline import store
 from pipeline.readers import read_file, should_read
-from pipeline.landing import batch_files, land_batch, make_batch_id, verify_manifest
+from pipeline.landing import batch_files, land_batch, make_batch_id, verify_manifest, purge_old_batches
 
 from datetime import datetime, timezone
 
@@ -92,8 +92,18 @@ def run_source(name, run_date, full=False):
         if result["batch"] != "-":
             con = store.connect()
             store.register_batch(con, result)
-            if card:                           # principe 8 : fraîcheur, après l'enregistrement du lot
-                stale = check_freshness(con, card, run_date, result["batch"])
+            if card:
+                stale = check_freshness(con, card, run_date, result["batch"])   # principe 8
+                retention = card.get("raw", {}).get("retention_days")
+                if retention and result["status"] == "chargé":                   # principe 11
+                    try:
+                        loaded = {r[0] for r in con.execute(
+                            "SELECT batch_id FROM ingestion_batches WHERE source = ? AND status = 'chargé'",
+                            [name]).fetchall()}
+                        for archive in purge_old_batches(name, retention, run_date, loaded):
+                            log_event("raw_archived", source=name, archive=str(archive))
+                    except Exception as exc:       # le ménage ne doit jamais faire échouer un lot
+                        log_event("purge_failed", source=name, error=f"{type(exc).__name__}: {exc}")
             con.close()
         log_event("batch_finished", **result, duration_s=round(time.monotonic() - started, 2))
         result["alerts"] = check_alerts(result, card["schedule"].get("alert_if_empty", True) if card else True) + stale
