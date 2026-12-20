@@ -7,3 +7,19 @@ url = "https://apihelpdesk.centralbankofmorocco.ma"
 publication = "Chaque jour ouvré ; pas de cotation les jours fériés (réponse 204)"
 format = "JSON, API REST, clé dans l'en-tête Ocp-Apim-Subscription-Key"
 license = "Inscription au portail API de BAM ; citer Bank Al-Maghrib"
+
+[access]
+connector = "bam"
+base_url = "{server}/bam"
+secret_name = "BAM_API_KEY"
+auth_header = "Ocp-Apim-Subscription-Key"
+timeout_s = 10
+min_interval_s = 0.3          # quota : au plus 4 appels par seconde
+
+[extract]
+mode = "incremental"
+start_date = "2026-11-02"
+endpoints = [
+    { name = "cours", path = "/cours/Version1/api/CoursVirement", date_param = "date" },
+    { name = "courbe", path = "/mo/Version1/api/CourbeBDT", date_param = "dateCourbe" },
+]

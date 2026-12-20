@@ -7,3 +7,16 @@ url = "https://data.worldbank.org"
 publication = "Plusieurs fois par an ; date dans le champ lastupdated"
 format = "JSON, API REST ouverte, sans clé, paginée"
 license = "CC BY 4.0, citer la Banque mondiale"
+
+[access]
+connector = "worldbank"
+base_url = "{server}/worldbank"
+timeout_s = 20
+min_interval_s = 0.1
+per_page = 50
+
+[extract]
+mode = "full"
+countries = ["MAR", "TUN", "EGY", "JOR", "TUR", "ZAF"]
+years = "2010:2025"
+indicators = ["NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG", "SL.UEM.TOTL.ZS", "BN.CAB.XOKA.GD.ZS", "NE.EXP.GNFS.ZS"]

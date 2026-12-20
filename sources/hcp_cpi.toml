@@ -7,3 +7,13 @@ url = "https://www.hcp.ma"
 publication = "Mensuelle, décalage irrégulier de 2 à 4 mois ; chaque fichier reprend le mois précédent"
 format = "Tableur bilingue français et arabe, un fichier par mois"
 license = "Données publiques du HCP, réutilisation libre en citant la source"
+
+[access]
+connector = "hcp"
+base_url = "{server}/hcp"
+timeout_s = 20
+min_interval_s = 0.1
+
+[extract]
+mode = "incremental"
+index_path = "/ipc/index.json"

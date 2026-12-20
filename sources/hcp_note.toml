@@ -7,3 +7,13 @@ url = "https://www.hcp.ma"
 publication = "Mensuelle, vers le 20 du mois suivant"
 format = "PDF, une version française et une version arabe"
 license = "Données publiques du HCP, réutilisation libre en citant la source"
+
+[access]
+connector = "hcp"
+base_url = "{server}/hcp"
+timeout_s = 20
+min_interval_s = 0.1
+
+[extract]
+mode = "incremental"
+index_path = "/notes/index.json"
