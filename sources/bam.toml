@@ -23,3 +23,22 @@ endpoints = [
     { name = "cours", path = "/cours/Version1/api/CoursVirement", date_param = "date" },
     { name = "courbe", path = "/mo/Version1/api/CourbeBDT", date_param = "dateCourbe" },
 ]
+
+[read]
+format = "json"
+
+[[read.files]]
+match = "cours_*"
+records = ""
+series = "FX_{libDevise}_MAD"
+period = "date"
+value = "moyen"
+unit = "MAD pour {uniteDevise} {libDevise}"
+
+[[read.files]]
+match = "courbe_*"
+records = ""
+series = "BDT_{dateEcheance:.10}"
+period = "dateCourbe"
+value = "tauxMoyenPondere"
+unit = "%"

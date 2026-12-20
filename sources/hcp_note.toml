@@ -17,3 +17,19 @@ min_interval_s = 0.1
 [extract]
 mode = "incremental"
 index_path = "/notes/index.json"
+
+[read]
+format = "pdf"
+only_files = "*_Fr.pdf"
+period_pattern = 'du mois d(?:e\s+|\W)([a-zéû]+\s+\d{4})'
+unit = "indice base 100 en 2017"
+
+[[read.tables]]
+start = "EVOLUTION PAR DIVISION"
+prefix = "NOTE_DIV_"
+month_offsets = [-12, 0]
+
+[[read.tables]]
+start = "EVOLUTION PAR VILLE"
+prefix = "NOTE_CITY_"
+month_offsets = [-1, 0]
