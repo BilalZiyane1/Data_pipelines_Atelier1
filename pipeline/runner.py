@@ -14,6 +14,9 @@ from pipeline.landing import batch_files, land_batch, make_batch_id
 
 from datetime import datetime, timezone
 
+import time
+from pipeline.monitoring import check_alerts, log_event
+
 def extract(card, start, end, skip):
     """1. EXTRAIRE : le connecteur désigné par la fiche rapporte des octets."""
     client = HttpClient(card)
@@ -46,12 +49,14 @@ def add_metadata(batch, run_date, files):
 def run_source(name, run_date, full=False):
     """Un lancement du pipeline, pour une source et une date."""
     result = {"source": name, "date": run_date, "batch": "-", "status": "?", "files": 0}
+    started, card = time.monotonic(), None
     try:
         card = load_card(name)
         batch_id = make_batch_id(name, run_date)
         result["batch"] = batch_id
         state = load_state(name)
         start, end = plan_window(card, state, run_date, full)
+        log_event("batch_started", source=name, batch=batch_id, window=[start, end])
         files = extract(card, start, end, skip=lambda sha: is_already_loaded(state, sha, batch_id))
         record_run(state, run_date, (start, end), files, batch_id)
         save_state(name, state)
@@ -79,4 +84,6 @@ def run_source(name, run_date, full=False):
             con = store.connect()
             store.register_batch(con, result)
             con.close()
+        log_event("batch_finished", **result, duration_s=round(time.monotonic() - started, 2))
+        result["alerts"] = check_alerts(result, card["schedule"].get("alert_if_empty", True) if card else True)
     return result
